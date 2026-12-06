@@ -27,7 +27,7 @@ jobs:
       - name: Install dependencies and add Android
         run: |
           npm install
-          npm install @capacitor/android
+          npm install @capacitor/android@^6.2.0
           npx cap add android
           npx cap sync android
 
