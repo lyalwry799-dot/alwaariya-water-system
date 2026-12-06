@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام المياه</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- الهيدر العلوي -->
+    <header class="top-header">
+      <div class="header-right">
+        <div class="project-line">
+          <h1 id="header-project-title">مشروع مياه الوعاريه</h1>
+          <span id="header-demo-badge" class="demo-badge hidden">تجريبي Demo</span>
+        </div>
+        <div id="header-project-meta" class="project-meta">التعرفة: 200 ريال/م³</div>
+      </div>
+      <div class="header-left">
+        <span id="header-role-pill" class="role-pill">مدير</span>
+      </div>
+    </header>
+
+    <!-- المحتوى الرئيسي للشاشات -->
+    <main class="main-content">
+      <!-- شاشة الرئيسية -->
+      <section id="tab-home" class="tab-view active">
+        <div class="welcome-card">
+          <h2 id="home-greeting">مرحباً، مدير</h2>
+          <p id="home-subtitle">إدارة تشغيلية منظمة حسب المشروع النشط حالياً.</p>
+          <div class="quick-stats">
+            <div class="stat-box">
+              <span>سعر المتر</span>
+              <strong id="stat-rate">200</strong>
+            </div>
+            <div class="stat-box">
+              <span>الاشتراك الثابت</span>
+              <strong id="stat-fixed">معطّل</strong>
+            </div>
+            <div class="stat-box">
+              <span>المشتركون</span>
+              <strong id="stat-subscribers">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div id="home-project-report"></div>
+      </section>
+
+      <!-- شاشة المشتركين -->
+      <section id="tab-subscribers" class="tab-view"></section>
+
+      <!-- شاشة القراءات -->
+      <section id="tab-readings" class="tab-view"></section>
+
+      <!-- شاشة التحصيل والتوريدات والمصروفات والصندوق -->
+      <section id="tab-collections" class="tab-view"></section>
+
+      <!-- شاشة الإعدادات والمشاريع -->
+      <section id="tab-settings" class="tab-view">
+        <div id="settings-panel"></div>
+      </section>
+    </main>
+
+    <!-- شريط التنقل السفلي -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" data-tab="tab-home">الرئيسية</button>
+      <button type="button" class="nav-btn" data-tab="tab-subscribers">المشتركون</button>
+      <button type="button" class="nav-btn" data-tab="tab-readings">القراءات</button>
+      <button type="button" class="nav-btn" data-tab="tab-collections">التحصيل</button>
+      <button type="button" class="nav-btn" data-tab="tab-settings">الإعدادات</button>
+    </nav>
+  </div>
+
+  <script src="./js/projectManager.js"></script>
+    <script src="./js/cloudSync.js"></script>
+  <script src="./js/settingsUI.js"></script>
+  <script src="./js/operationsUI.js"></script>
+  <script src="./js/exportManager.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
