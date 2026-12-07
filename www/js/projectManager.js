@@ -125,18 +125,17 @@ class RuralWaterManager {
       if (!activeId || !store.projects.some((p) => p.id === activeId)) {
         this.setActiveProjectId(store.projects[0].id);
       }
+if (!this.getSession()) {
+  this.setSession({
+    userId: null,
+    userName: "زائر",
+    roleId: "guest",
+    collectorId: null,
+    isLockedCollector: false,
+    authenticated: false
+  });
+}
 
-      if (!this.getSession()) {
-        const currentProj = this.getActiveProject() || store.projects[0];
-        const adminUser = currentProj?.users?.find((u) => u.roleId === "admin");
-        this.setSession({
-          userId: adminUser?.id || "usr_admin",
-          userName: adminUser?.name || "مدير",
-          roleId: "admin",
-          collectorId: null,
-          isLockedCollector: false
-        });
-      }
     } catch (err) {
       console.error("خطأ في تهيئة مخزن المشاريع:", err);
     }
