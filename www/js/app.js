@@ -931,6 +931,8 @@ if (cloudSync && typeof cloudSync.autoPullOnStartup === "function") {
           errEl.textContent = "اسم المستخدم أو كلمة مرور الإدارة غير صحيحة.";
           errEl.className = "rw-feedback is-error";
         }
+        console.error("خطأ أثناء تهيئة الواجهة:", err);
+
         return;
       }
 
@@ -958,13 +960,13 @@ if (cloudSync && typeof cloudSync.autoPullOnStartup === "function") {
     settingsUI.render();
     renderBackupAndSyncSection();
   }
+document.addEventListener("DOMContentLoaded", () => {
+  initTabs();
+  try {
+    refreshAllViews();
+  } catch (err) {
+    console.error("خطأ أثناء تهيئة الواجهة:", err);
+  }
+});
 
-  document.addEventListener("DOMContentLoaded", () => {
-    initTabs();
-    try {
-      refreshAllViews();
-    } catch (err) {
-      console.error("خطأ أثناء تهيئة الواجهة:", err);
-    }
-  });
-})();
+  
