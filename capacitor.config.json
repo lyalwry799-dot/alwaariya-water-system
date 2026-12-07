@@ -1,7 +1,7 @@
 {
   "appId": "com.alwaariya.watersystem",
   "appName": "نظام المياه",
-  "webDir": ".",
+  "webDir": "www",
   "server": {
     "androidScheme": "https"
   }
