@@ -38,106 +38,156 @@
   .amount-value,
   .money-value { white-space: nowrap !important; }
 }
-/* =========================================================
-   تنسيق عصري ومرتب لواجهة نظام المياه الوارية (RTL للجوال)
+ /* =========================================================
+   تنسيق مستوحى من الواجهة المرجعية (RTL للجوال - هوية Teal)
    ========================================================= */
-
 :root {
-  --bg-page: #f4f7fb;
-  --bg-card: #ffffff;
-  --bg-soft: #f8fafc;
-  --text-main: #0f172a;
-  --text-muted: #475569;
-  --primary: #0284c7;
-  --primary-dark: #0369a1;
-  --border: #e2e8f0;
-  --radius-card: 16px;
-  --radius-input: 10px;
-  --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.05);
+  --rw-bg: #f2f5f7;
+  --rw-surface: #ffffff;
+  --rw-surface-soft: #f8fafc;
+  --rw-ink: #0f172a;
+  --rw-muted: #64748b;
+  --rw-teal: #0f5c54;
+  --rw-teal-dark: #09423c;
+  --rw-teal-soft: #e6f2f0;
+  --rw-line: #e2e8f0;
+  --rw-radius-xl: 18px;
+  --rw-radius-lg: 14px;
+  --rw-radius-md: 10px;
+  --rw-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
 }
 
 html[dir="rtl"],
 body {
   direction: rtl;
   text-align: right;
-  background-color: var(--bg-page);
-  color: var(--text-main);
+  background-color: var(--rw-bg);
+  color: var(--rw-ink);
   font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-  line-height: 1.65;
   margin: 0;
-  padding: 0 0 32px;
+  padding: 0;
   overflow-x: hidden;
+  line-height: 1.55;
 }
 
-/* توحيد الحاويات وجعل كل قسم بطاقة أنيقة منفصلة */
-section,
-.card,
-.panel,
-.box,
-.form-section,
-.report-card,
-.sync-section,
-.settings-section {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 16px;
-  margin: 12px;
-  box-shadow: var(--shadow-card);
-}
-
-/* العناوين والفواصل */
-h1, h2, h3, h4 {
-  margin-top: 0;
-  margin-bottom: 12px;
-  color: var(--text-main);
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-h1 { font-size: 1.35rem; }
-h2 { font-size: 1.15rem; }
-h3 { font-size: 1.05rem; }
-
-/* منع تلاحق النصوص والأرقام والقيم */
-p, div, span, li, label, strong {
-  overflow-wrap: anywhere;
-  word-break: break-word;
-}
-
-/* الصفوف والبطاقات الإحصائية */
-.row,
-.form-row,
-.field-group,
-.stat-row,
-.summary-item,
-.list-item {
+.app-shell {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 6px;
-  padding: 10px 0;
-  border-bottom: 1px solid #f1f5f9;
+  background: var(--rw-bg);
 }
 
-.row:last-child,
-.form-row:last-child,
-.field-group:last-child,
-.stat-row:last-child,
-.summary-item:last-child,
-.list-item:last-child {
-  border-bottom: none;
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--rw-surface);
+  border-bottom: 1px solid var(--rw-line);
 }
 
-/* تسميات الحقول */
-label {
+.header-right,
+.header-left,
+.project-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+#header-project-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--rw-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demo-badge,
+.role-pill,
+#header-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--rw-teal-soft);
+  color: var(--rw-teal);
+  border: 1px solid #cce3df;
+  white-space: nowrap;
+}
+
+.demo-badge.hidden,
+.hidden {
+  display: none !important;
+}
+
+.main-content {
+  flex: 1;
+  padding: 12px 12px 86px 12px;
+}
+
+.tab-view {
+  display: none;
+}
+
+.tab-view.active {
+  display: block;
+}
+
+.welcome-card,
+.card,
+.rw-card,
+.panel,
+.box,
+#settings-panel > div,
+section.tab-view > div {
+  background: var(--rw-surface);
+  border: 1px solid var(--rw-line);
+  border-radius: var(--rw-radius-xl);
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--rw-shadow);
+}
+
+#home-greeting,
+.welcome-card h2 {
+  margin: 4px 0 6px 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--rw-ink);
+}
+
+button,
+.btn,
+input[type="button"],
+input[type="submit"] {
+  border-radius: var(--rw-radius-md);
+  padding: 10px 14px;
+  font-weight: 700;
   font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--text-main);
-  margin-bottom: 2px;
+  border: 1px solid var(--rw-line);
+  background: var(--rw-surface);
+  color: var(--rw-ink);
+  cursor: pointer;
 }
 
-/* حقول الإدخال والقوائم المنسدلة */
+button.primary,
+.btn-primary,
+button[type="submit"] {
+  background: var(--rw-teal);
+  border-color: var(--rw-teal);
+  color: #ffffff;
+}
+
 input[type="text"],
 input[type="number"],
 input[type="password"],
@@ -146,16 +196,13 @@ input[type="search"],
 select,
 textarea {
   width: 100%;
-  max-width: 100%;
   box-sizing: border-box;
-  background: var(--bg-soft);
-  color: var(--text-main);
   border: 1px solid #cbd5e1;
-  border-radius: var(--radius-input);
-  padding: 11px 13px;
-  font-size: 0.96rem;
-  line-height: 1.4;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  border-radius: var(--rw-radius-md);
+  padding: 10px 12px;
+  background: var(--rw-surface-soft);
+  color: var(--rw-ink);
+  font-size: 0.94rem;
 }
 
 input:focus,
@@ -163,98 +210,62 @@ select:focus,
 textarea:focus {
   outline: none;
   background: #ffffff;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+  border-color: var(--rw-teal);
+  box-shadow: 0 0 0 3px rgba(15, 92, 84, 0.12);
 }
 
-/* خانات الاختيار (Checkboxes) مع مسافة مريحة للنص */
-input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--primary);
-  margin-inline-end: 8px;
-  vertical-align: middle;
-  flex-shrink: 0;
+nav.bottom-nav,
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  background: var(--rw-surface);
+  border-top: 1px solid var(--rw-line);
+  padding: 6px 4px;
+  box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.04);
 }
 
-/* مجموعات الأزرار بشكل مريح للجوال */
-.actions,
-.btn-group,
-.buttons,
-.toolbar {
+.bottom-nav .nav-btn {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 6px 2px !important;
+  min-width: 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-button,
-.btn,
-input[type="button"],
-input[type="submit"] {
-  appearance: none;
-  background: var(--primary);
-  color: #ffffff;
-  border: none;
-  border-radius: var(--radius-input);
-  padding: 11px 16px;
-  font-size: 0.94rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 0.74rem;
   font-weight: 600;
-  cursor: pointer;
-  flex: 1 1 auto;
-  min-width: 130px;
-  text-align: center;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+  color: var(--rw-muted);
 }
 
-button:hover,
-.btn:hover {
-  background: var(--primary-dark);
+.bottom-nav .nav-btn.active {
+  color: var(--rw-teal) !important;
+  font-weight: 800;
 }
 
-button:active,
-.btn:active {
-  transform: scale(0.99);
-}
-
-/* تنسيق الجداول والكتل البرمجية الطويلة دون تمدد الصفحة أفقياً */
-table {
-  width: 100%;
-  border-collapse: collapse;
+.bottom-nav .nav-icon,
+svg.nav-icon {
+  width: 22px;
+  height: 22px;
   display: block;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
-pre,
-code {
-  white-space: pre-wrap;
-  word-break: break-word;
-  background: #f1f5f9;
-  border-radius: 8px;
-  padding: 8px 10px;
-  font-size: 0.82rem;
-}
-
-/* تحسين الطباعة */
 @media print {
-  body {
-    background: #ffffff;
-    padding: 0;
-  }
-  section,
-  .card,
-  .panel,
-  .box {
-    box-shadow: none;
-    border: 1px solid #cbd5e1;
-    margin: 8px 0;
-    break-inside: avoid;
-  }
-  button,
-  .btn,
-  .actions,
-  .toolbar {
+  nav.bottom-nav,
+  .bottom-nav,
+  .top-header,
+  .no-print {
     display: none !important;
+  }
+  .main-content {
+    padding: 0;
   }
 }
