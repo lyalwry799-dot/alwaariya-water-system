@@ -748,7 +748,8 @@ if (cloudSync && typeof cloudSync.autoPullOnStartup === "function") {
     const appShell = document.querySelector(".app-shell");
     let gateEl = document.getElementById("rw-auth-gate");
 
-    if (session) {
+    if (session && session.authenticated === true) {
+
       if (gateEl) gateEl.remove();
       if (appShell) appShell.classList.remove("hidden");
       return false;
@@ -858,12 +859,14 @@ if (cloudSync && typeof cloudSync.autoPullOnStartup === "function") {
       }
 
       waterManager.setSession({
-        userId: adminUser?.id || "usr_admin",
-        userName: adminUser?.name || "مدير",
-        roleId: "admin",
-        collectorId: null,
-        isLockedCollector: false
-      });
+  userId: adminUser?.id || "usr_admin",
+  userName: adminUser?.name || "مدير",
+  roleId: "admin",
+  collectorId: null,
+  isLockedCollector: false,
+  authenticated: true
+});
+
 
       refreshAllViews();
 
