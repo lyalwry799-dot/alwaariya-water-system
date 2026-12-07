@@ -1,3 +1,76 @@
+function initTabs() {
+  const navButtons = Array.from(document.querySelectorAll(".nav-btn[data-tab]"));
+  const tabViews = Array.from(document.querySelectorAll(".tab-view"));
+
+  function openTab(targetTabId, activeButton = null) {
+    const targetView = document.getElementById(targetTabId);
+    if (!targetView || !targetView.classList.contains("tab-view")) return;
+
+    navButtons.forEach((button) => {
+      const isActive =
+        button === activeButton ||
+        (!activeButton && button.getAttribute("data-tab") === targetTabId);
+
+      button.classList.toggle("active", isActive);
+      button.setAttribute("aria-selected", String(isActive));
+    });
+
+    tabViews.forEach((view) => {
+      const isActive = view.id === targetTabId;
+      view.classList.toggle("active", isActive);
+      view.setAttribute("aria-hidden", String(!isActive));
+    });
+
+    try {
+      if (targetTabId === "tab-settings") {
+        const settingsRenderer =
+          (window.settingsUI && typeof window.settingsUI.render === "function" && window.settingsUI) ||
+          (typeof settingsUI !== "undefined" && settingsUI && typeof settingsUI.render === "function" && settingsUI);
+
+        if (!settingsRenderer) {
+          throw new Error("واجهة الإعدادات غير متاحة.");
+        }
+
+        settingsRenderer.render();
+
+        if (typeof renderBackupAndSyncSection === "function") {
+          renderBackupAndSyncSection();
+        }
+      } else if (targetTabId === "tab-subscribers" && typeof operationsUI !== "undefined") {
+        operationsUI.renderSubscribersTab();
+      } else if (targetTabId === "tab-readings" && typeof operationsUI !== "undefined") {
+        operationsUI.renderReadingsTab();
+      } else if (targetTabId === "tab-collections" && typeof operationsUI !== "undefined") {
+        operationsUI.renderCollectionsTab();
+      } else if (targetTabId === "tab-home" && typeof refreshHeaderAndHome === "function") {
+        refreshHeaderAndHome();
+      }
+    } catch (error) {
+      console.error(`تعذر عرض التبويب ${targetTabId}:`, error);
+
+      if (targetTabId === "tab-settings") {
+        const panel =
+          document.getElementById("settings-panel") ||
+          document.getElementById("tab-settings");
+        if (panel) {
+          panel.innerHTML =
+            '<div class="rw-settings-error" role="alert">' +
+            "تعذر تحميل الإعدادات. تحقق من تحميل ملفات الواجهة ثم أعد المحاولة." +
+            "</div>";
+        }
+      }
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  navButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const targetTabId = button.getAttribute("data-tab");
+      if (targetTabId) openTab(targetTabId, button);
+    });
+  });
+}
 /**
  * نقطة تشغيل النظام وربط الشاشات والبيانات بالمشروع النشط
  * يشمل: ملخص التقرير + PDF/Excel + النسخ الاحتياطي/الاستيراد JSON + قائمة انتظار المزامنة + مصادقة المحصلين والقرى
