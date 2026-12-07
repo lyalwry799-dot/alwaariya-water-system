@@ -383,6 +383,7 @@ setUnifiedSyncEmail(email, projectId = null) {
       roleId: "collector",
       collectorId: matchedCollector.id || null,
       isLockedCollector: true
+      authenticated: true
     });
 
     return {
