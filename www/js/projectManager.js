@@ -309,6 +309,39 @@ class RuralWaterManager {
       localStorage.removeItem(this.sessionKey);
     } catch (_) {}
   }
+getUnifiedSyncEmail() {
+  try {
+    const stored = String(localStorage.getItem("rw_unified_sync_email_v1") || "").trim().toLowerCase();
+    if (stored) return stored;
+
+    const activeProj = this.getActiveProject();
+    const fromProfile = String(activeProj?.profile?.syncEmail || "").trim().toLowerCase();
+    return fromProfile;
+  } catch (_) {
+    return "";
+  }
+}
+setUnifiedSyncEmail(email, projectId = null) {
+  const cleanEmail = String(email || "").trim().toLowerCase();
+  try {
+    if (cleanEmail) {
+      localStorage.setItem("rw_unified_sync_email_v1", cleanEmail);
+    } else {
+      localStorage.removeItem("rw_unified_sync_email_v1");
+    }
+  } catch (_) {}
+
+  const targetProj = projectId ? this.getProjectById(projectId) : this.getActiveProject();
+  if (targetProj && typeof this.updateProjectSettings === "function") {
+    this.updateProjectSettings(targetProj.id, {
+      profile: {
+        ...(targetProj.profile || {}),
+        syncEmail: cleanEmail
+      }
+    });
+  }
+  return cleanEmail;
+}
 
   authenticateCollector(username, password, projectId = null) {
     const cleanUser = String(username || "").trim();
