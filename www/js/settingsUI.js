@@ -1,3 +1,4 @@
+
 /**
  * واجهة التحكم بالإعدادات، تبديل المشاريع، التعرفة، الصلاحيات، وإدارة المحصلين والقرى
  */
@@ -14,13 +15,30 @@ class SettingsUI {
     return document.getElementById(this.containerId);
   }
 
-  render() {
-    const container = this.getContainer();
-    if (!container) return;
+  render() {  
+      const container = this.getContainer();
+      if (!container) {
+        console.error(`لم يتم العثور على حاوية الإعدادات: #${this.containerId}`);
+        return;
+      }
 
-    const project = this.manager.getActiveProject();
+      if (
+        !this.manager ||
+        typeof this.manager.getActiveProject !== "function" ||
+        typeof this.manager.getProjects !== "function" ||
+        typeof this.manager.getSession !== "function"
+      ) {
+        container.innerHTML =
+          '<div class="rw-settings-error" role="alert">' +
+          "تعذر تحميل بيانات الإعدادات. أعد تحميل الصفحة بعد التأكد من تحميل مدير المشروع." +
+          "</div>";
+        return;
+      }
+
+      const project = this.manager.getActiveProject();
+  
     const projects = this.manager.getProjects();
-    const session = this.manager.getSession();
+
     const canManageSettings = this.manager.hasPermission("canManageSettings", project, session);
     const canSwitchProject = this.manager.hasPermission("canSwitchProject", project, session);
     const isLockedCollector = Boolean(session?.isLockedCollector || session?.roleId === "collector");
