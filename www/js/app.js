@@ -21,6 +21,14 @@
     });
     window.cloudSync = cloudSync;
   }
+if (cloudSync && typeof cloudSync.autoPullOnStartup === "function") {
+  cloudSync.autoPullOnStartup().then((res) => {
+    if (res && res.ok) {
+      if (typeof refreshHeaderAndHome === "function") refreshHeaderAndHome();
+      if (typeof renderBackupAndSyncSection === "function") renderBackupAndSyncSection();
+    }
+  }).catch(() => {});
+}
 
   function ensureProjectSyncData(projectId) {
     const data = waterManager.getProjectData(projectId) || {};
