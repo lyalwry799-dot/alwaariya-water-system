@@ -31,7 +31,20 @@
     const status = engine?.getStatus?.(project.id) || { state: "unconfigured", pendingCount: 0 };
     const projectData = this.manager.getProjectData(project.id) || {};
     const lastSynced = projectData.lastSyncAt || status.syncedAt;
-    const labels = { unconfigured: "غير مهيأ", ready: "جاهز للمزامنة", queued: "توجد تغييرات بانتظار المزامنة", syncing: "جارٍ رفع وتنزيل بيانات المشروع…", synced: "متزامن مع السحابة", offline: "غير متصل — محفوظ محلياً", partial: "اكتملت المزامنة جزئياً", error: "تعذرت المزامنة" };
+    const savedEmail = typeof this.manager?.getUnifiedSyncEmail === "function"
+      ? this.manager.getUnifiedSyncEmail()
+      : (project?.profile?.syncEmail || "");
+
+    const labels = {
+      unconfigured: "غير مهيأ",
+      ready: "جاهز للمزامنة",
+      queued: "توجد تغييرات بانتظار المزامنة",
+      syncing: "جارٍ رفع وتنزيل بيانات المشروع…",
+      synced: "متزامن مع السحابة",
+      offline: "غير متصل — محفوظ محلياً",
+      partial: "اكتملت المزامنة جزئياً",
+      error: "تعذرت المزامنة"
+    };
     const timeLabel = (value) => value ? new Date(value).toLocaleString("ar-YE") : "لم يحدث بعد";
 
     card.innerHTML = `
@@ -44,11 +57,25 @@
         <div class="muted">عمليات بانتظار الرفع: <strong>${Number(status.pendingCount || engine?.getPendingCount?.(project.id) || 0)}</strong></div>
         ${status.error ? `<div class="rw-feedback is-error">${this.escapeAttr(status.error)}</div>` : ""}
       </div>
-      <div class="rw-field"><label for="rw-cloud-url">رابط Supabase</label><input id="rw-cloud-url" type="url" dir="ltr" value="${this.escapeAttr(config.url || "")}" placeholder="https://your-project.supabase.co" /></div>
-      <div class="rw-field"><label for="rw-cloud-key">مفتاح Supabase العام</label><input id="rw-cloud-key" type="password" dir="ltr" value="${this.escapeAttr(config.anonKey || "")}" placeholder="sb_publishable_…" /></div>
-      <label class="rw-check"><input id="rw-cloud-auto" type="checkbox" ${config.autoSync !== false ? "checked" : ""} /><span>مزامنة تلقائية بعد التعديلات وعند عودة الاتصال</span></label>
+      <div class="rw-field">
+        <label for="rw-cloud-url">رابط Supabase</label>
+        <input id="rw-cloud-url" type="url" dir="ltr" value="${this.escapeAttr(config.url || "")}" placeholder="https://your-project.supabase.co" />
+      </div>
+      <div class="rw-field">
+        <label for="rw-cloud-key">مفتاح Supabase العام</label>
+        <input id="rw-cloud-key" type="password" dir="ltr" value="${this.escapeAttr(config.anonKey || "")}" placeholder="sb_publishable_…" />
+      </div>
+      <div class="rw-field">
+        <label for="rw-unified-sync-email">البريد الإلكتروني الموحد للمزامنة</label>
+        <input id="rw-unified-sync-email" type="email" dir="ltr" value="${this.escapeAttr(savedEmail || "")}" placeholder="name@example.com" />
+      </div>
+      <label class="rw-check">
+        <input id="rw-cloud-auto" type="checkbox" ${config.autoSync !== false ? "checked" : ""} />
+        <span>مزامنة تلقائية بعد التعديلات وعند عودة الاتصال</span>
+      </label>
       <div class="rw-actions">
         <button type="button" class="rw-btn rw-btn-secondary" id="rw-cloud-save">حفظ إعدادات المزامنة</button>
+        <button type="button" class="rw-btn rw-btn-secondary" id="rw-pull-by-email-btn">سحب المشاريع بالبريد</button>
         <button type="button" class="rw-btn rw-btn-primary" id="rw-cloud-sync-now">مزامنة هذا المشروع الآن</button>
       </div>
       <p class="rw-hint">يتطلب جدول <code>water_projects</code> وسياسات Supabase مناسبة.</p>
@@ -58,9 +85,40 @@
       if (!engine) return this.renderCloudSyncControls("محرك المزامنة غير متاح.");
       const url = card.querySelector("#rw-cloud-url")?.value.trim() || "";
       const key = card.querySelector("#rw-cloud-key")?.value.trim() || "";
-      if ((url && !key) || (!url && key)) return this.renderCloudSyncControls("أدخل الرابط والمفتاح معاً، أو اترك الحقلين فارغين.");
+      const unifiedEmail = String(card.querySelector("#rw-unified-sync-email")?.value || "").trim().toLowerCase();
+
+      if (typeof this.manager?.setUnifiedSyncEmail === "function") {
+        this.manager.setUnifiedSyncEmail(unifiedEmail, project.id);
+      }
+
+      if ((url && !key) || (!url && key)) {
+        return this.renderCloudSyncControls("أدخل الرابط والمفتاح معاً، أو اترك الحقلين فارغين.");
+      }
+
       engine.saveConfig(url, key, Boolean(card.querySelector("#rw-cloud-auto")?.checked));
       this.renderCloudSyncControls(url ? "تم حفظ الإعدادات." : "تم إيقاف المزامنة السحابية.");
+    });
+
+    card.querySelector("#rw-pull-by-email-btn")?.addEventListener("click", async (event) => {
+      if (!engine) return this.renderCloudSyncControls("محرك المزامنة غير متاح.");
+      const emailVal = String(card.querySelector("#rw-unified-sync-email")?.value || "").trim().toLowerCase();
+      if (!emailVal) {
+        return this.renderCloudSyncControls("يرجى إدخال البريد الإلكتروني الموحد أولاً.");
+      }
+
+      event.currentTarget.disabled = true;
+      const result = typeof engine.pullProjectsByEmail === "function"
+        ? await engine.pullProjectsByEmail(emailVal, project.id)
+        : await engine.pullProjects(null);
+
+      this.renderCloudSyncControls(
+        result?.ok
+          ? `تم سحب المشاريع بنجاح (${result.matchedCount ?? result.count ?? 0}).`
+          : (result?.error || "تعذر سحب المشاريع.")
+      );
+      if (result?.ok) {
+        this.onUpdate?.("synced", project.id);
+      }
     });
 
     card.querySelector("#rw-cloud-sync-now")?.addEventListener("click", async (event) => {
