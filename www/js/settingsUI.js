@@ -133,14 +133,14 @@ class SettingsUI {
           </div>
           <div class="rw-field">
             <label for="rw-proj-villages">القرى المخدومة (مفصولة بفاصلة)</label>
-            <input type="text" id="rw-proj-villages" value="${this.escapeAttr(villagesText)}" ${canManageSettings ? "" : "disabled"} />
+            <input type="text"  id="rw-proj-villages" value="${this.escapeAttr(villagesText)}" ${canManageSettings ? "" : "disabled"} />
           </div>
 
           ${
             canManageSettings
               ? `<div class="rw-field">
                   <label for="rw-proj-admin-pass">كلمة مرور المدير للمشروع</label>
-                  <input type="text" id="rw-proj-admin-pass" dir="ltr" value="${this.escapeAttr(project.profile?.adminPassword || project.adminPassword || "admin123")}" placeholder="admin123" />
+                  <input type="password" id="rw-proj-admin-pass" dir="ltr" value="${this.escapeAttr(project.profile?.adminPassword || project.adminPassword || "admin123")}" placeholder="admin123" />
                 </div>`
               : ""
           }
@@ -245,7 +245,7 @@ class SettingsUI {
                     </div>
                     <div class="rw-field">
                       <label for="rw-col-password">كلمة المرور للدخول</label>
-                      <input type="text" id="rw-col-password" dir="ltr" value="${this.escapeAttr(editingCollector?.password || editingCollector?.pass || "")}" placeholder="••••••" />
+                      <input type="password" id="rw-col-password" dir="ltr" value="${this.escapeAttr(editingCollector?.password || editingCollector?.pass || "")}" placeholder="••••••" />
                     </div>
                   </div>
                   <div class="rw-field">
@@ -330,21 +330,24 @@ class SettingsUI {
           <p id="rw-cloud-status" class="rw-muted">جاري التحقق من حالة المزامنة...</p>
           <div class="rw-form-row">
             <label for="rw-sb-url">Supabase URL</label>
-            <input id="rw-sb-url" type="text" placeholder="https://kiypgptornxcqccwttvx.supabase.co" />
+            <input id="rw-sb-url" type="text" placeholder="https://xyzpgtorwxcqccnttvx.supabase.co" ${canManageSettings ? '' : 'disabled'}>
+
           </div>
           <div class="rw-form-row">
             <label for="rw-sb-key">Publishable Key</label>
-            <input id="rw-sb-key" type="password" placeholder="sb_publishable_..." />
+            <input id="rw-sb-key" type="password" placeholder="sb_publishable_..." ${canManageSettings ? '' : 'disabled'}>
+
           </div>
-          <div class="rw-form-row">
-            <label>
-              <input id="rw-sb-autosync" type="checkbox" />
-              مزامنة تلقائية عند الحفظ
+          <div class="rw-form-row"><input id="rw-sb-autosync" type="checkbox" ${canManageSettings ? '' : 'disabled'}>
+
+            <label>مزامنة تلقائية عند الحفظ
             </label>
           </div>
           <div class="rw-actions">
-            <button type="button" id="rw-btn-save-cloud">حفظ إعدادات السحابة</button>
-            <button type="button" id="rw-btn-sync-now">مزامنة الآن</button>
+            <button type="button" id="rw-btn-save-cloud" class="rw-btn rw-btn-primary" ${canManageSettings ? '' : 'disabled'}>حفظ إعدادات السحابة</button>
+
+            <button type="button" id="rw-btn-sync-now" class="rw-btn rw-btn-secondary" ${canManageSettings ? '' : 'disabled'}>مزامنة الآن</button>
+
           </div>
           <div id="rw-ledger-preview" class="rw-ledger-box"></div>
         </section>
@@ -529,10 +532,11 @@ class SettingsUI {
           .split(/[،,]/)
           .map((v) => v.trim())
           .filter(Boolean);
-        const adminPassInput = document.getElementById("rw-proj-admin-pass");
-        const adminPassword = adminPassInput
-          ? (adminPassInput.value || "").trim() || "admin123"
-          : (project.profile?.adminPassword || project.adminPassword || "admin123");
+const adminPassInput = document.getElementById("rw-proj-admin-pass");
+const typedAdminPass = (adminPassInput?.value || "").trim();
+const adminPassword = typedAdminPass
+  ? typedAdminPass
+  : (project.profile?.adminPassword || project.adminPassword || "admin123");
 
         const pricePerCubicMeter = Number(document.getElementById("rw-tariff-rate")?.value ?? 200);
         const fixedSubscriptionEnabled = Boolean(document.getElementById("rw-tariff-fixed-enabled")?.checked);
