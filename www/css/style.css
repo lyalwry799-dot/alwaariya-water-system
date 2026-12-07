@@ -1,55 +1,14 @@
 /* حالة المزامنة في إعدادات المشروع */
-.rw-cloud-sync-card {
-  margin-top: 14px;
-  border-color: #cfe4df;
-  background: linear-gradient(160deg, #ffffff, #f8fcfb);
-}
-
-.cloud-sync-summary {
-  display: grid;
-  gap: 8px;
-  margin: 12px 0 16px;
-  padding: 13px;
-  border: 1px solid var(--rw-border);
-  border-radius: var(--rw-radius-md);
-  background: #fff;
-}
-
-.cloud-sync-summary > div:first-child {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--rw-text);
-}
-
-.cloud-status-dot {
-  width: 10px;
-  height: 10px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: #94a3b8;
-  box-shadow: 0 0 0 3px #f1f5f9;
-}
-
-.cloud-state-synced { background: #16a34a; box-shadow: 0 0 0 3px #dcfce7; }
-.cloud-state-syncing { background: #0284c7; box-shadow: 0 0 0 3px #e0f2fe; animation: cloudPulse 1s infinite alternate; }
-.cloud-state-error,
-.cloud-state-partial { background: #dc2626; box-shadow: 0 0 0 3px #fee2e2; }
-.cloud-state-offline,
-.cloud-state-queued { background: #d97706; box-shadow: 0 0 0 3px #fef3c7; }
-
-@keyframes cloudPulse { to { opacity: 0.45; } }
-
-.rw-cloud-sync-card .rw-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.rw-cloud-sync-card .rw-actions .rw-btn { margin-top: 0; }
-.rw-cloud-sync-card code { direction: ltr; unicode-bidi: isolate; }
-
-@media (max-width: 430px) {
-  .rw-cloud-sync-card .rw-actions { grid-template-columns: 1fr; }
-}
+.rw-cloud-sync-card { margin-top:14px; border-color:#cfe4df; background:linear-gradient(160deg,#fff,#f8fcfb); }
+.cloud-sync-summary { display:grid; gap:8px; margin:12px 0 16px; padding:13px; border:1px solid var(--rw-border); border-radius:var(--rw-radius-md); background:#fff; }
+.cloud-sync-summary > div:first-child { display:flex; align-items:center; gap:8px; color:var(--rw-text); }
+.cloud-status-dot { width:10px; height:10px; flex:0 0 auto; border-radius:50%; background:#94a3b8; box-shadow:0 0 0 3px #f1f5f9; }
+.cloud-state-synced { background:#16a34a; box-shadow:0 0 0 3px #dcfce7; }
+.cloud-state-syncing { background:#0284c7; box-shadow:0 0 0 3px #e0f2fe; animation:cloudPulse 1s infinite alternate; }
+.cloud-state-error,.cloud-state-partial { background:#dc2626; box-shadow:0 0 0 3px #fee2e2; }
+.cloud-state-offline,.cloud-state-queued { background:#d97706; box-shadow:0 0 0 3px #fef3c7; }
+@keyframes cloudPulse { to { opacity:.45; } }
+.rw-cloud-sync-card .rw-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:12px; }
+.rw-cloud-sync-card .rw-actions .rw-btn { margin-top:0; }
+.rw-cloud-sync-card code { direction:ltr; unicode-bidi:isolate; }
+@media (max-width:430px){ .rw-cloud-sync-card .rw-actions{grid-template-columns:1fr;} }

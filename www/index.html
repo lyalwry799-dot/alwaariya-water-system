@@ -9,39 +9,17 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- الهيدر العلوي -->
     <header class="top-header">
-      <div class="header-right">
-        <div class="project-line">
-          <h1 id="header-project-title">مشروع مياه الوعاريه</h1>
-          <span id="header-demo-badge" class="demo-badge hidden">تجريبي Demo</span>
-        </div>
-        <div id="header-project-meta" class="project-meta">التعرفة: 200 ريال/م³</div>
-      </div>
-      <div class="header-left">
-        <span id="header-role-pill" class="role-pill">مدير</span>
-      </div>
+      <div class="header-right"><div class="project-line"><h1 id="header-project-title">مشروع مياه الوعاريه</h1><span id="header-demo-badge" class="demo-badge hidden">تجريبي Demo</span></div><div id="header-project-meta" class="project-meta">التعرفة: 200 ريال/م³</div></div>
+      <div class="header-left"><span id="header-role-pill" class="role-pill">مدير</span></div>
     </header>
-
     <main class="main-content">
-      <section id="tab-home" class="tab-view active">
-        <div class="welcome-card">
-          <h2 id="home-greeting">مرحباً، مدير</h2>
-          <p id="home-subtitle">إدارة تشغيلية منظمة حسب المشروع النشط حالياً.</p>
-          <div class="quick-stats">
-            <div class="stat-box"><span>سعر المتر</span><strong id="stat-rate">200</strong></div>
-            <div class="stat-box"><span>الاشتراك الثابت</span><strong id="stat-fixed">معطّل</strong></div>
-            <div class="stat-box"><span>المشتركون</span><strong id="stat-subscribers">0</strong></div>
-          </div>
-        </div>
-        <div id="home-project-report"></div>
-      </section>
+      <section id="tab-home" class="tab-view active"><div class="welcome-card"><h2 id="home-greeting">مرحباً، مدير</h2><p id="home-subtitle">إدارة تشغيلية منظمة حسب المشروع النشط حالياً.</p><div class="quick-stats"><div class="stat-box"><span>سعر المتر</span><strong id="stat-rate">200</strong></div><div class="stat-box"><span>الاشتراك الثابت</span><strong id="stat-fixed">معطّل</strong></div><div class="stat-box"><span>المشتركون</span><strong id="stat-subscribers">0</strong></div></div></div><div id="home-project-report"></div></section>
       <section id="tab-subscribers" class="tab-view"></section>
       <section id="tab-readings" class="tab-view"></section>
       <section id="tab-collections" class="tab-view"></section>
       <section id="tab-settings" class="tab-view"><div id="settings-panel"></div></section>
     </main>
-
     <nav class="bottom-nav" aria-label="التنقل الرئيسي">
       <button type="button" class="nav-btn active" data-tab="tab-home" aria-label="الرئيسية"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z" /></svg><span class="nav-label">الرئيسية</span></button>
       <button type="button" class="nav-btn" data-tab="tab-subscribers" aria-label="المشتركون"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6" /></svg><span class="nav-label">المشتركون</span></button>
@@ -50,7 +28,6 @@
       <button type="button" class="nav-btn" data-tab="tab-settings" aria-label="الإعدادات"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" /><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z" transform="translate(-1 -2) scale(1.08)" /></svg><span class="nav-label">الإعدادات</span></button>
     </nav>
   </div>
-
   <script src="./js/projectManager.js"></script>
   <script src="./js/cloudSync.js"></script>
   <script src="./js/settingsUI.js"></script>
