@@ -267,7 +267,10 @@ if (cloudSync && typeof cloudSync.autoPullOnStartup === "function") {
   function applyImportedJson(rawJsonText, project, currentData) {
     const parsed = JSON.parse(rawJsonText);
     if (!parsed || typeof parsed !== "object") {
-      throw new Error("ملف JSON غير صالح.");
+      throw new Error("Invalid JSON file.");
+
+
+
     }
 
     const incomingData = parsed.data && typeof parsed.data === "object" ? parsed.data : parsed;
