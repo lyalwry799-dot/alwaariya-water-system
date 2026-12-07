@@ -245,6 +245,47 @@ class CloudSyncEngine {
       return { ok: false, error: this.lastError };
     }
   }
+async pullProjectsByEmail(email = "", projectId = null) {
+  const cleanEmail = String(email || "").trim().toLowerCase();
+  if (cleanEmail && this.manager && typeof this.manager.setUnifiedSyncEmail === "function") {
+    this.manager.setUnifiedSyncEmail(cleanEmail, projectId);
+  }
+
+  const res = await this.pullProjects(projectId);
+  if (!res || !res.ok || !cleanEmail || !this.manager || typeof this.manager._readStore !== "function") {
+    return res;
+  }
+
+  const store = this.manager._readStore();
+  const projects = Array.isArray(store.projects) ? store.projects : [];
+  const matching = projects.filter((p) => {
+    const pEmail = String(p?.profile?.syncEmail || "").trim().toLowerCase();
+    return pEmail === cleanEmail;
+  });
+
+  if (matching.length > 0 && typeof this.manager.setActiveProjectId === "function") {
+    const currentActive = typeof this.manager.getActiveProject === "function" ? this.manager.getActiveProject() : null;
+    const activeMatches = currentActive && String(currentActive?.profile?.syncEmail || "").trim().toLowerCase() === cleanEmail;
+    if (!activeMatches) {
+      this.manager.setActiveProjectId(matching[0].id);
+    }
+  }
+
+  return {
+    ...res,
+    matchedCount: matching.length,
+    projects: matching
+  };
+}
+async autoPullOnStartup() {
+  if (!this.isConfigured() || !navigator.onLine) {
+    return { ok: false, skipped: true };
+  }
+  const email = this.manager && typeof this.manager.getUnifiedSyncEmail === "function"
+    ? this.manager.getUnifiedSyncEmail()
+    : "";
+  return email ? this.pullProjectsByEmail(email) : this.pullProjects(null);
+}
 
   async flushQueue() {
     if (this.isSyncing) return { ok: false, error: "المزامنة قيد التنفيذ." };
