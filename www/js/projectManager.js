@@ -382,7 +382,7 @@ setUnifiedSyncEmail(email, projectId = null) {
       userName: matchedCollector.name || matchedCollector.username || cleanUser,
       roleId: "collector",
       collectorId: matchedCollector.id || null,
-      isLockedCollector: true
+      isLockedCollector: true, 
       authenticated: true
     });
 
