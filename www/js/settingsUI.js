@@ -38,6 +38,7 @@ class SettingsUI {
       const project = this.manager.getActiveProject();
   
     const projects = this.manager.getProjects();
+  const session = this.manager.getSession();
 
     const canManageSettings = this.manager.hasPermission("canManageSettings", project, session);
     const canSwitchProject = this.manager.hasPermission("canSwitchProject", project, session);
