@@ -48,9 +48,9 @@
     ], { date, projectName: "مشروع مياه الوعاريه", subtitle: "إثبات استلام مبلغ نقدي", signatures: true });
   };
 
-  // Keep the WebView visibility fallback and tab rendering in the same capture
-  // handler. The app creates lowercase UI instances; the uppercase names are
-  // constructors and must not be used to render a tab.
+  // app.js owns tab rendering and uses its initialized UI instances. This
+  // capture-phase handler only applies the WebView visibility fallback; it
+  // deliberately does not render tabs through a second, possibly stale global.
   document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => {
       const navButtons = Array.from(document.querySelectorAll(".nav-btn[data-tab]"));
@@ -74,58 +74,6 @@
             view.style.setProperty("display", active ? "block" : "none", "important");
             view.setAttribute("aria-hidden", String(!active));
           });
-
-          try {
-            if (targetId === "tab-settings") {
-              const settingsUI = window.settingsUI;
-              if (typeof settingsUI?.render !== "function") {
-                throw new Error("window.settingsUI.render() is unavailable.");
-              }
-              settingsUI.render();
-              // renderBackupAndSyncSection is app.js-local; app.js's tab handler
-              // invokes it after rendering settings.
-            } else if (targetId === "tab-subscribers") {
-              const operationsUI = window.operationsUI;
-              if (typeof operationsUI?.renderSubscribersTab !== "function") {
-                throw new Error("window.operationsUI.renderSubscribersTab() is unavailable.");
-              }
-              operationsUI.renderSubscribersTab();
-            } else if (targetId === "tab-readings") {
-              const operationsUI = window.operationsUI;
-              if (typeof operationsUI?.renderReadingsTab !== "function") {
-                throw new Error("window.operationsUI.renderReadingsTab() is unavailable.");
-              }
-              operationsUI.renderReadingsTab();
-            } else if (targetId === "tab-collections") {
-              const operationsUI = window.operationsUI;
-              if (typeof operationsUI?.renderCollectionsTab !== "function") {
-                throw new Error("window.operationsUI.renderCollectionsTab() is unavailable.");
-              }
-              operationsUI.renderCollectionsTab();
-            }
-            // Home refresh and backup rendering are app.js-local functions; its
-            // own navigation handler calls them for the home/settings tabs.
-          } catch (error) {
-            console.error(`تعذر عرض التبويب ${targetId}:`, error);
-            const panel = targetId === "tab-settings"
-              ? document.getElementById("settings-panel")
-              : targetView;
-            if (panel) {
-              panel.replaceChildren();
-              const alert = document.createElement("div");
-              alert.className = "rw-settings-error";
-              alert.setAttribute("role", "alert");
-              alert.textContent = "تعذر تحميل محتوى هذا التبويب. تحقق من تحميل ملفات الواجهة ثم أعد المحاولة.";
-              const detail = error instanceof Error ? error.message : String(error || "");
-              if (detail) {
-                const errorMessage = document.createElement("div");
-                errorMessage.className = "rw-settings-error-detail";
-                errorMessage.textContent = detail;
-                alert.appendChild(errorMessage);
-              }
-              panel.appendChild(alert);
-            }
-          }
         }, true);
       });
     }, 0);
