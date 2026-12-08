@@ -48,8 +48,9 @@
     ], { date, projectName: "مشروع مياه الوعاريه", subtitle: "إثبات استلام مبلغ نقدي", signatures: true });
   };
 
-  // WebView fallback: make tab visibility explicit, independent of stylesheet cascade.
-  // Capture runs before the app's delegated/bubble tab handler; that handler still renders tab content.
+  // Keep the WebView visibility fallback and tab rendering in the same capture
+  // handler. This avoids relying on a later button listener to populate a panel
+  // after the fallback has switched visibility.
   document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => {
       const navButtons = Array.from(document.querySelectorAll(".nav-btn[data-tab]"));
@@ -58,7 +59,14 @@
       navButtons.forEach((button) => {
         button.addEventListener("click", () => {
           const targetId = button.getAttribute("data-tab");
-          navButtons.forEach((item) => item.classList.toggle("active", item === button));
+          const targetView = document.getElementById(targetId);
+          if (!targetView) return;
+
+          navButtons.forEach((item) => {
+            const active = item === button;
+            item.classList.toggle("active", active);
+            item.setAttribute("aria-selected", String(active));
+          });
           tabViews.forEach((view) => {
             const active = view.id === targetId;
             view.classList.toggle("active", active);
@@ -66,6 +74,43 @@
             view.style.setProperty("display", active ? "block" : "none", "important");
             view.setAttribute("aria-hidden", String(!active));
           });
+
+          try {
+            if (targetId === "tab-settings") {
+              if (typeof window.settingsUI?.render !== "function") {
+                throw new Error("SettingsUI.render() is unavailable.");
+              }
+              window.settingsUI.render();
+              if (typeof window.renderBackupAndSyncSection === "function") {
+                window.renderBackupAndSyncSection();
+              }
+            } else if (targetId === "tab-subscribers") {
+              if (typeof window.operationsUI?.renderSubscribersTab !== "function") {
+                throw new Error("OperationsUI.renderSubscribersTab() is unavailable.");
+              }
+              window.operationsUI.renderSubscribersTab();
+            } else if (targetId === "tab-readings") {
+              if (typeof window.operationsUI?.renderReadingsTab !== "function") {
+                throw new Error("OperationsUI.renderReadingsTab() is unavailable.");
+              }
+              window.operationsUI.renderReadingsTab();
+            } else if (targetId === "tab-collections") {
+              if (typeof window.operationsUI?.renderCollectionsTab !== "function") {
+                throw new Error("OperationsUI.renderCollectionsTab() is unavailable.");
+              }
+              window.operationsUI.renderCollectionsTab();
+            } else if (targetId === "tab-home" && typeof window.refreshHeaderAndHome === "function") {
+              window.refreshHeaderAndHome();
+            }
+          } catch (error) {
+            console.error(`تعذر عرض التبويب ${targetId}:`, error);
+            const panel = targetId === "tab-settings"
+              ? document.getElementById("settings-panel")
+              : targetView;
+            if (panel) {
+              panel.innerHTML = '<div class="rw-settings-error" role="alert">تعذر تحميل محتوى هذا التبويب. تحقق من تحميل ملفات الواجهة ثم أعد المحاولة.</div>';
+            }
+          }
         }, true);
       });
     }, 0);
