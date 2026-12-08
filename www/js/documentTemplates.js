@@ -47,4 +47,27 @@
       { label: "المحصل", value: doc.collectorName || "—" }
     ], { date, projectName: "مشروع مياه الوعاريه", subtitle: "إثبات استلام مبلغ نقدي", signatures: true });
   };
+
+  // WebView fallback: make tab visibility explicit, independent of stylesheet cascade.
+  // Capture runs before the app's delegated/bubble tab handler; that handler still renders tab content.
+  document.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+      const navButtons = Array.from(document.querySelectorAll(".nav-btn[data-tab]"));
+      const tabViews = Array.from(document.querySelectorAll(".tab-view"));
+
+      navButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const targetId = button.getAttribute("data-tab");
+          navButtons.forEach((item) => item.classList.toggle("active", item === button));
+          tabViews.forEach((view) => {
+            const active = view.id === targetId;
+            view.classList.toggle("active", active);
+            view.hidden = !active;
+            view.style.setProperty("display", active ? "block" : "none", "important");
+            view.setAttribute("aria-hidden", String(!active));
+          });
+        }, true);
+      });
+    }, 0);
+  }, { once: true });
 })();
