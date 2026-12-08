@@ -4,7 +4,7 @@ function initTabs() {
 
   function openTab(targetTabId, activeButton = null) {
     const targetView = document.getElementById(targetTabId);
-    if (!targetView || !targetView.classList.contains("tab-view")) return;
+    if (!targetView) return;
 
     navButtons.forEach((button) => {
       const isActive =
